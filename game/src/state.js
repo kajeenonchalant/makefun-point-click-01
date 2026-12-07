@@ -14,6 +14,8 @@ export function createState() {
     lampTaken: false,
     lampLit: false,
     cellarOpen: false,
+    // True while the courier is down inside the cellar (its own painted room).
+    inCellar: false,
     hasSeal: false,
     lighthouseLit: false,
     won: false,

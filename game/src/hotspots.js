@@ -6,6 +6,39 @@ import { KEEPER_HEIGHT, KEEPER_WIDTH, KEEPER_X, KEEPER_Y } from './character.js'
 
 /** All hotspots, in the order Tab cycles through them. */
 export function hotspotList(state) {
+  // Down in the cellar the room has its own hotspots: the seal, the
+  // barrels and the ladder back up.
+  if (state.inCellar) {
+    return [
+      {
+        id: 'seal',
+        label: 'Take the Wax Seal',
+        x: 460,
+        y: 356,
+        width: 170,
+        height: 100,
+        visible: !state.hasSeal,
+      },
+      {
+        id: 'barrels',
+        label: 'Search the Barrels',
+        x: 96,
+        y: 380,
+        width: 170,
+        height: 170,
+        visible: true,
+      },
+      {
+        id: 'climbUp',
+        label: 'Climb back up',
+        x: 1022,
+        y: 60,
+        width: 146,
+        height: 220,
+        visible: true,
+      },
+    ].filter((hotspot) => hotspot.visible);
+  }
   return [
     {
       id: 'keeper',
@@ -141,17 +174,18 @@ export function drawSceneProps(ctx, state, time) {
   ctx.fillRect(hatchX - 6, hatchY - 6, 130, 74);
   ctx.fillStyle = state.cellarOpen ? '#120e1c' : '#6b4a2e';
   ctx.fillRect(hatchX, hatchY, 118, 62);
-  if (state.cellarOpen) {
+  if (state.cellarOpen && !state.hasSeal) {
     // Warm light spills out of the open cellar.
     const spill = ctx.createLinearGradient(hatchX, hatchY, hatchX, hatchY + 90);
     spill.addColorStop(0, 'rgba(255, 207, 122, 0.55)');
     spill.addColorStop(1, 'rgba(255, 207, 122, 0)');
     ctx.fillStyle = spill;
     ctx.fillRect(hatchX, hatchY + 62, 118, 30);
+    // The caption sits fully inside the light spill, clear of the frame.
     ctx.fillStyle = '#ffe9a8';
     ctx.font = 'italic 14px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('something glints inside…', hatchX + 59, hatchY + 84);
+    ctx.fillText('something glints inside…', hatchX + 59, hatchY + 88);
   } else {
     ctx.strokeStyle = 'rgba(30, 20, 12, 0.7)';
     ctx.lineWidth = 3;

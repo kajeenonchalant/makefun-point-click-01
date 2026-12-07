@@ -40,30 +40,57 @@ export function drawKeeper(ctx, state, time) {
     ctx.arc(x + 46, y + 78 + i * 22, 2.5, 0, Math.PI * 2);
     ctx.fill();
   }
-  // Head and grey beard.
+  // Head and grey beard, lowered so more of the face shows.
   ctx.fillStyle = '#d9a06a';
   ctx.beginPath();
   ctx.arc(x + 46, y + 26, 17, 0, Math.PI * 2);
   ctx.fill();
+  // A soft shadow under the hat brim, so the brow reads.
+  ctx.fillStyle = 'rgba(30, 22, 38, 0.35)';
+  ctx.beginPath();
+  ctx.ellipse(x + 46, y + 20, 16, 5, 0, 0, Math.PI * 2);
+  ctx.fill();
+  // Eyebrows above the brim line.
+  ctx.strokeStyle = '#8a8078';
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(x + 34, y + 17);
+  ctx.lineTo(x + 43, y + 15);
+  ctx.moveTo(x + 49, y + 15);
+  ctx.lineTo(x + 58, y + 17);
+  ctx.stroke();
   ctx.fillStyle = '#e8e0d0';
   ctx.beginPath();
-  ctx.moveTo(x + 30, y + 30);
-  ctx.quadraticCurveTo(x + 46, y + 28, x + 62, y + 30);
-  ctx.quadraticCurveTo(x + 58, y + 52, x + 46, y + 54);
-  ctx.quadraticCurveTo(x + 34, y + 52, x + 30, y + 30);
+  ctx.moveTo(x + 30, y + 34);
+  ctx.quadraticCurveTo(x + 46, y + 32, x + 62, y + 34);
+  ctx.quadraticCurveTo(x + 58, y + 56, x + 46, y + 58);
+  ctx.quadraticCurveTo(x + 34, y + 56, x + 30, y + 34);
   ctx.closePath();
   ctx.fill();
+  // A cheek line, so the face is not one flat circle.
+  ctx.strokeStyle = 'rgba(120, 70, 40, 0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(x + 46, y + 26, 12, 0.15 * Math.PI, 0.5 * Math.PI);
+  ctx.stroke();
   // Wide-brimmed hat.
   ctx.fillStyle = '#2e2438';
   ctx.beginPath();
   ctx.ellipse(x + 46, y + 12, 30, 7, 0, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillRect(x + 30, y - 8, 32, 18);
-  // Eyes, watching the courier.
+  // Eyes, watching the courier — large enough to read at screenshot scale,
+  // with a catch-light in each.
   ctx.fillStyle = '#1e1626';
   ctx.beginPath();
-  ctx.arc(x + 39, y + 24, 2, 0, Math.PI * 2);
-  ctx.arc(x + 53, y + 24, 2, 0, Math.PI * 2);
+  ctx.arc(x + 39, y + 25, 4, 0, Math.PI * 2);
+  ctx.arc(x + 53, y + 25, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f2e6c8';
+  ctx.beginPath();
+  ctx.arc(x + 40.5, y + 23.5, 1.3, 0, Math.PI * 2);
+  ctx.arc(x + 54.5, y + 23.5, 1.3, 0, Math.PI * 2);
   ctx.fill();
   // Arm holding a lantern out toward the player.
   ctx.strokeStyle = '#4a3a52';

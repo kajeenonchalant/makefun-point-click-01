@@ -3,6 +3,7 @@
 // plus the cursor label and the ending banner.
 import { CANVAS_HEIGHT, CANVAS_WIDTH, PALETTE } from './config.js';
 import { paintScene } from './scene.js';
+import { drawCellarInterior } from './cellar.js';
 import { drawKeeper } from './character.js';
 import { drawHotspotMarkers, drawSceneProps, hotspotList } from './hotspots.js';
 import { drawDialogueBar } from './dialogue.js';
@@ -11,13 +12,20 @@ import { drawInventory } from './inventory.js';
 /** Draw the whole game for the given state and animation time. */
 export function render(ctx, state, time, mouse) {
   ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
-  paintScene(ctx, state, time);
-  drawSceneProps(ctx, state, time);
-  drawKeeper(ctx, state, time);
-  drawHotspotMarkers(ctx, state, time);
+  if (state.inCellar) {
+    // The cellar is its own painted room: no coast, no keeper, no props.
+    drawCellarInterior(ctx, state, time);
+  } else {
+    paintScene(ctx, state, time);
+    drawSceneProps(ctx, state, time);
+    drawKeeper(ctx, state, time);
+  }
+  // Once the game is won the markers are stale, so they stay hidden and
+  // cannot collide with the ending banner.
+  if (!state.won) drawHotspotMarkers(ctx, state, time);
   drawDialogueBar(ctx, state);
   drawInventory(ctx, state);
-  drawCursorLabel(ctx, state, mouse);
+  if (!state.won) drawCursorLabel(ctx, state, mouse);
   if (state.won) drawEndingBanner(ctx, time);
   drawTitlePlaque(ctx);
 }

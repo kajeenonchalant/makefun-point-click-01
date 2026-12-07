@@ -23,7 +23,7 @@ function stagePlay(state) {
   say(state, 'Keeper', 'You carry the lamp now. Light it at the old table, and the cellar will give up its secret.');
 }
 
-/** The puzzle moment: the lamp is lit and the cellar stands open. */
+/** The puzzle moment: down in the cellar, lamp lit, the seal just found. */
 function stagePuzzle(state) {
   state.talkedToKeeper = true;
   state.keeperChats = 3;
@@ -31,6 +31,7 @@ function stagePuzzle(state) {
   state.lampTaken = true;
   state.lampLit = true;
   state.cellarOpen = true;
+  state.inCellar = true;
   state.hasSeal = true;
   state.hint = 'You found the wax seal. The lighthouse lamp is waiting.';
   say(state, 'You', 'Behind a tin of lamp oil — a small wax seal, stamped with an anchor. This must be what the lighthouse answers to.');

@@ -57,10 +57,10 @@ function enterCellar(state) {
     courierThought(state, 'Too dark to see a thing down there. I need a lit lamp first.');
     return;
   }
-  if (!state.hasSeal) {
-    state.hasSeal = true;
-    state.hint = 'You found the wax seal. The lighthouse lamp is waiting.';
-    say(state, 'You', 'Behind a tin of lamp oil — a small wax seal, stamped with an anchor. This must be what the lighthouse answers to.');
+  if (!state.inCellar) {
+    state.inCellar = true;
+    state.hint = 'The cellar is cold and dark, save for the hanging lamp.';
+    say(state, 'You', 'Down the ladder, into the smell of oil and salt. The hanging lamp sways — and there, on a tin of lamp oil, something red glints.');
     return;
   }
   say(state, 'You', 'The cellar is empty now, save for the smell of oil and salt.');
@@ -104,6 +104,26 @@ export function activateHotspot(state, hotspotId) {
   }
   if (hotspotId === 'cellar') {
     enterCellar(state);
+    return;
+  }
+  if (hotspotId === 'seal') {
+    if (!state.hasSeal) {
+      state.hasSeal = true;
+      state.hint = 'You found the wax seal. The lighthouse lamp is waiting.';
+      say(state, 'You', 'Behind a tin of lamp oil — a small wax seal, stamped with an anchor. This must be what the lighthouse answers to.');
+    } else {
+      say(state, 'You', 'The tin is empty now. The seal is safe in my pocket.');
+    }
+    return;
+  }
+  if (hotspotId === 'barrels') {
+    say(state, 'You', 'Barrels of lamp oil, stacked and sealed. Enough to keep the light burning all winter.');
+    return;
+  }
+  if (hotspotId === 'climbUp') {
+    state.inCellar = false;
+    state.hint = 'Back up into the dusk air. The lighthouse is waiting.';
+    say(state, 'You', 'Back up the ladder, into the dusk air.');
     return;
   }
   if (hotspotId === 'lighthouse') {
